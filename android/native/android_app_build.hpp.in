@@ -1,0 +1,7 @@
+#pragma once
+namespace uu::androidbuild {
+inline constexpr char packageName[]="@UU_APP_package@";
+inline constexpr char versionCode[]="@UU_APP_versionCode@";
+inline constexpr char versionName[]="@UU_APP_versionName@";
+inline constexpr char abi[]="@ANDROID_ABI@";
+}

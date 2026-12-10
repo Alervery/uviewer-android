@@ -1,4 +1,10 @@
+<div align="center">
+
+<img src="./docs/images/app-icon.svg" width="100" alt="Uviewer Android项目图标" />
+
 # Uviewer Android
+
+</div>
 
 基于 [doke69/YOUYOU-Remote-ns](https://github.com/doke69/YOUYOU-Remote-ns) 的 **非官方 Android x86_64 客户端适配**。沿用上游 C++ 账号、信令、WebRTC 和控制通道，在 Android 原生 Activity 中接入键鼠、Surface、MediaCodec 与 AAudio。
 

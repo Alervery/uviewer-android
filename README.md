@@ -1,40 +1,42 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 <div align="center">
 
-<img src="./docs/images/app-icon.svg" width="100" alt="Uviewer Android项目图标" />
+<img src="./docs/images/app-icon.svg" width="100" alt="Uviewer Android icon" />
 
 # Uviewer Android
 
 </div>
 
-基于 [doke69/YOUYOU-Remote-ns](https://github.com/doke69/YOUYOU-Remote-ns) 的 **非官方 Android x86_64 客户端适配**。沿用上游 C++ 账号、信令、WebRTC 和控制通道，在 Android 原生 Activity 中接入键鼠、Surface、MediaCodec 与 AAudio。
+An **unofficial Android x86_64 client adaptation** of [doke69/YOUYOU-Remote-ns](https://github.com/doke69/YOUYOU-Remote-ns). It reuses upstream C++ account, signaling, WebRTC, and control channels, connecting them to keyboard/mouse input, Surface, MediaCodec, and AAudio in a native Android Activity.
 
-当前发行面向 Android 9+ 的 **x86_64 环境**，主要是 BlueStacks Pie64 等兼容环境。它不是 ARM 手机 APK；本项目没有把 Switch 上游作品算成从零原创，也不分发官方被控端或客户端认证材料。
+This release targets **x86_64 environments running Android 9+**, mainly compatible environments such as BlueStacks Pie64. It is not an ARM phone APK. The project does not claim the upstream Switch client as work created from scratch, and does not distribute the official controlled-side application or client authentication materials.
 
-## 下载与第一次使用
+## Download and first use
 
-1. 在 [Releases](https://github.com/Alervery/uviewer-android/releases/latest) 下载 `uviewer-android-v0.1.0-x86_64.apk`。使用 `SHA256SUMS` 核对 SHA-256 后，安装到 Android 9+ x86_64 环境。
-2. 打开 Uviewer。无连接配置时，首页会提示「导入连接配置」。先取得自己**有权使用且与服务兼容**的配置，再用 Android 文件选择器导入；目前格式检查要求 24 字节。本项目不提供、提取或内置这份材料。
-3. 配置有效后，用自己的官方账号扫码确认，只连接自己有权控制且在线的电脑。第三方账号/服务条款与权限仍然适用；没有有效配置不能登录或串流。
-4. 登录前可用「键鼠测试」检查当前 Android 环境是否送入按键、鼠标和触控事件。鼠标左右中键、滚轮、按住拖动、常用组合键与触屏长按右键按实现支持；失焦会释放已按住的键和鼠标。
-5. 设备有会话占用时会单独询问是否接管；接管会中断原连接，应只在自己有权操作时确认。
+1. Download `uviewer-android-v0.1.0-x86_64.apk` from [Releases](https://github.com/Alervery/uviewer-android/releases/latest). Check its SHA-256 against `SHA256SUMS`, then install it in an Android 9+ x86_64 environment.
+2. Open Uviewer. Without a connection configuration, the home screen asks you to **Import connection configuration** (`导入连接配置`). Obtain a compatible configuration that you are **authorized to use**, then import it through Android's file picker. The current format check requires 24 bytes. This project does not supply, extract, or embed that material.
+3. After a valid configuration is imported, scan and confirm with your own official account. Connect only to online computers you are authorized to control. Third-party account/service terms and permissions still apply. Login and streaming require a valid configuration.
+4. Before signing in, use **Keyboard/mouse test** (`键鼠测试`) to check key, mouse, and touch events in the current Android environment. Implemented controls include left/right/middle mouse buttons, wheel, drag, common key combinations, and touch long-press for right-click. Losing focus releases held keys and mouse buttons.
+5. If another session occupies a device, the app asks separately whether to take over. Taking over interrupts that connection; confirm only when authorized.
 
-公开应用 ID 为 `org.uviewer.publicclient`，使用独立发行签名，与本地开发包分开。APK 不含首启个人显示配置、账号、会话、二维码、设备列表、客户端签名材料或作者服务器。
+The public application ID is `org.uviewer.publicclient`. It has a separate release signing identity from local development packages. The APK contains no personal first-run display settings, accounts, sessions, QR codes, device lists, client signing materials, or author servers. Current UI labels are Chinese; translated labels above identify the relevant controls.
 
-## 功能与验证边界
+## Features and verification limits
 
-| 能力 | 当前情况 |
+| Capability | Current status |
 | --- | --- |
-| 原生 Android 页面、设备列表与扫码入口 | 已实现；账号和服务仍由用户自行准备 |
-| H.264 / H.265 MediaCodec → Surface | 已编译；设备实际支持取决于 Android 编解码器 |
-| Opus 解码与 AAudio 播放 | 使用平台接口；当前包仅 x86_64 |
-| Android 键鼠/触控 → 原有控制通道 | 已实现；首页有本地键鼠测试 |
-| ARM 手机、其他模拟器、真实远端完整链路 | 本次发行未验收，不保证可用 |
+| Native Android screens, device list, QR entry point | Implemented; users supply their own account and service |
+| H.264 / H.265 MediaCodec → Surface | Compiled; actual support depends on the Android codecs |
+| Opus decoding and AAudio playback | Uses platform interfaces; this package is x86_64 only |
+| Android keyboard/mouse/touch → existing control channel | Implemented; a local input test is on the home screen |
+| ARM phones, other emulators, complete real remote connection | Not accepted as verified in this release; not guaranteed to work |
 
-本次对干净源码重新构建 APK，并运行 40 项 Windows 主机上的可移植核心测试。此前开发版有 BlueStacks 输入/媒体测试记录，但没有把它当成此公开包的真机或端到端验收。当前没有新的公开运行截图，README 不使用私人账号截图或伪造远端画面。具体范围见 [验证记录](docs/VERIFICATION.md)。
+The APK was rebuilt from clean source and 40 portable core tests ran on a Windows host. Earlier development builds had BlueStacks input/media test records; those are not presented as device or end-to-end verification of this public package. There is no new public runtime screenshot. This README uses neither private-account screenshots nor fabricated remote output. See the [verification record](docs/VERIFICATION.md) for the exact scope.
 
-## 源码构建
+## Build from source
 
-需要 Python 3.12+、JDK 17+、CMake 3.21+、Ninja、Android API 35/build-tools 35.0.0 和 NDK r27c（27.2.12479018）。Windows 构建工具安装位置由 `ANDROID_HOME`、`JAVA_HOME` 指定；不会写入作者路径。
+Requirements: Python 3.12+, JDK 17+, CMake 3.21+, Ninja, Android API 35/build-tools 35.0.0, and NDK r27c (27.2.12479018). On Windows, set `ANDROID_HOME` and `JAVA_HOME` to your own tool installations. No author path is written into the build.
 
 ```powershell
 python scripts/fetch_deps.py
@@ -46,31 +48,31 @@ cmake --build .android-build/x86_64 --target uviewer --parallel 4
 python android/package.py
 ```
 
-`prepare-deps.py --sdk --ndk` 使用核对过的 Windows 工具下载，不等于替你接受 Android SDK 的条款；请先自行安装/接受适用许可。依赖版本/哈希见 `scripts/sources.lock.json` 和 `android/prepare-deps.py`。源码归档包含所用依赖修改文件；下载脚本取得对应上游源码。
+`prepare-deps.py --sdk --ndk` uses verified Windows tool downloads; it does not accept Android SDK terms for you. Install the tools and accept applicable licenses yourself first. Dependency versions/hashes are recorded in `scripts/sources.lock.json` and `android/prepare-deps.py`. Source archives contain the dependency modification files; fetch scripts obtain the corresponding upstream source.
 
-输出：`dist/uviewer-android-v0.1.0-x86_64.apk`。`UVIEWER_SIGNING_DIR` 可指定自己的 APK 签名目录；默认在当前用户的 Uviewer-Public 目录生成本地开发签名。APK 签名与客户端连接认证材料是两回事。源码不带发行私钥，请保存自己的签名以便后续覆盖升级。
+Output: `dist/uviewer-android-v0.1.0-x86_64.apk`. Set `UVIEWER_SIGNING_DIR` to your own APK signing directory. By default, the packager generates a local development signing identity in the current user's Uviewer-Public directory. APK signing and client connection authentication are separate. Release private keys are not in the source; retain your own signing identity for future in-place upgrades.
 
-## 本地数据、升级与卸载
+## Local data, upgrades, and removal
 
-连接配置、客户端 ID、会话和显示设置保存在 Android 当前应用私有目录。应用禁止 Android 自动备份，不同步作者云。日志、二维码和会话文件可能包含地址或账号信息，反馈问题前请先脱敏。
+Connection configuration, client ID, sessions, and display settings live in the Android application's private directory. Android automatic backup is disabled, and there is no author-cloud sync. Logs, QR codes, and session files may contain addresses or account information; redact them before reporting an issue.
 
-升级须使用相同应用 ID 和同一签名；本仓库公开包不会覆盖旧私人签名包。卸载由 Android 应用设置完成，会删除该应用自己的数据。不要为了升级先删除仍需要的配置，跨签名迁移由用户自行决定。
+An upgrade needs the same application ID and signing identity. Public packages do not replace older privately signed packages. Uninstall through Android app settings; this removes that application's data. Keep any configuration you still need before removing the app. Users decide how to migrate between signing identities.
 
-常见问题：ARM 手机上提示无法安装通常是 ABI 不匹配；未导入配置不能登录是预期行为；导入后仍失败需核对配置权利/兼容性、账号权限、服务状态和在线被控端，本项目不保证第三方服务持续兼容。
+Common issues: failure to install on an ARM phone usually indicates an ABI mismatch. Login being unavailable before configuration import is expected. If a valid import still fails, check your right to use the configuration, its compatibility, account permissions, service status, and the online controlled computer. Continued compatibility with a third-party service is not guaranteed.
 
-## 上游与改动
+## Upstream and changes
 
-直接来源是 [doke69/YOUYOU-Remote-ns](https://github.com/doke69/YOUYOU-Remote-ns)，更早上游为 [Antman2023/UURemote-ns](https://github.com/Antman2023/UURemote-ns)。本次移植基线为 `2a6782413722a989fb33a26340410c360fc1d56d`，Android 移植提交为 `1cbfcfe5f5a92455fc9f594c503cbffaeff98aef`。完整客户端与协议基础继承上游；Alervery 的贡献是在 AI 辅助下完成 Android 平台移植及本次独立公开发行整理。
+The immediate source is [doke69/YOUYOU-Remote-ns](https://github.com/doke69/YOUYOU-Remote-ns); the earlier upstream is [Antman2023/UURemote-ns](https://github.com/Antman2023/UURemote-ns). The port baseline is `2a6782413722a989fb33a26340410c360fc1d56d`, and the Android port commit is `1cbfcfe5f5a92455fc9f594c503cbffaeff98aef`. The full client and protocol foundation come from upstream. Alervery's AI-assisted contribution is the Android platform port and preparation of this separate public release.
 
-| 上游原有能力 | Android 适配及本次新增 |
+| Existing upstream capability | Android adaptation and public-release additions |
 | --- | --- |
-| Switch/桌面的协议、账号、信令、传输和控制通道 | Java Activity/JNI、Android 键鼠与触控、Surface 生命周期 |
-| 平台相关媒体与显示 | MediaCodec H.264/H.265/Opus、AAudio |
-| 上游配置与源码依赖 | 外部连接配置导入、独立包名、无个人预置、可复用构建 |
-| 原有核心回归 | 修复主机测试夹具与 MSVC 编码/参数兼容，记录实际范围 |
+| Switch/desktop protocol, accounts, signaling, transport, control channels | Java Activity/JNI, Android keyboard/mouse/touch, Surface lifecycle |
+| Platform-specific media and display | MediaCodec H.264/H.265/Opus, AAudio |
+| Upstream configuration and source dependencies | External connection-configuration import, separate package ID, no personal presets, reusable build |
+| Existing core regression | Host test-fixture fixes and MSVC encoding/argument compatibility; actual scope documented |
 
-实现位置：[Android 页面](android/src/org/uviewer/android/MainActivity.java)、[输入视图](android/src/org/uviewer/android/InputPlane.java)、[JNI](android/native/jni_core.cpp)、[媒体](android/native/android_media.cpp)。其他致谢见 [credits](docs/credits.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。
+Code: [Android screens](android/src/org/uviewer/android/MainActivity.java), [input view](android/src/org/uviewer/android/InputPlane.java), [JNI](android/native/jni_core.cpp), and [media](android/native/android_media.cpp). See [credits](docs/credits.md) and [CHANGELOG](CHANGELOG.md).
 
-## 许可
+## License
 
-应用代码沿用 [GPL-3.0-or-later](LICENSE)，保留上游署名。依赖分别适用 MPL-2.0、Apache/GPL、BSD、MIT、curl 等许可，见 [THIRD_PARTY](THIRD_PARTY.md) 与 `licenses/`。未分发 Switch 固件、SDK 二进制、第三方主程序、提取资源或认证材料。网易/任天堂名称仅用于说明兼容目标，不表示官方授权、隶属或背书。详见 [分发边界](docs/distribution.md)。
+Application code retains [GPL-3.0-or-later](LICENSE) and upstream attribution. Dependencies retain their respective MPL-2.0, Apache/GPL, BSD, MIT, curl, and other licenses; see [THIRD_PARTY](THIRD_PARTY.md) and `licenses/`. No Switch firmware, SDK binaries, third-party main applications, extracted resources, or authentication materials are distributed. NetEase/Nintendo names identify compatibility targets and imply no official authorization, affiliation, or endorsement. See the [distribution boundaries](docs/distribution.md).
